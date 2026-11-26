@@ -51,7 +51,7 @@
     <div class="cards">
 
       <article class="card featured">
-        <div class="video" data-youtube="4oZuxwnsIbk">
+        <div class="video" data-youtube="4oZuxwnsIbk" data-mute="1">
           <div class="video-placeholder">Video coming soon</div>
         </div>
         <div class="card-body">
@@ -365,6 +365,7 @@
   function showVideo(el, id, start, end) {
     el.setAttribute('data-youtube', id);
     var t = (start ? '&start=' + start : '') + (end ? '&end=' + end : '');
+    if (el.getAttribute('data-mute')) t += '&mute=1';
     el.innerHTML =
       '<button class="video-thumb" aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)">' +
       '<span class="play"></span></button>';
