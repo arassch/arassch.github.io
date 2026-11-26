@@ -50,7 +50,10 @@
 
     <div class="cards">
 
-      <article class="card featured text-only">
+      <article class="card featured">
+        <div class="video" data-youtube="4oZuxwnsIbk">
+          <div class="video-placeholder">Video coming soon</div>
+        </div>
         <div class="card-body">
           <p class="kicker">Epic Games · 2020–present</p>
           <h3>Control Rig and RigVM in Unreal Engine</h3>
@@ -69,6 +72,11 @@
             <a href="https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine">Control Rig documentation →</a><br>
             <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/modular-control-rigs-in-unreal-engine">Modular Control Rigs documentation →</a>
           </p>
+          <div class="video-picker" aria-label="More videos">
+            <button data-id="4oZuxwnsIbk" class="active">Rigging in Unreal Engine</button>
+            <button data-id="yCCO_ZNULI8">Control Rig preview</button>
+          </div>
+          <p class="muted" style="font-size:13px;margin:8px 0 0">Videos: Unreal Engine (Epic Games).</p>
         </div>
       </article>
 
@@ -354,19 +362,20 @@
 
 <script>
   // Click-to-play YouTube embeds: show the thumbnail first so the page loads fast.
-  function showVideo(el, id) {
+  function showVideo(el, id, start, end) {
     el.setAttribute('data-youtube', id);
+    var t = (start ? '&start=' + start : '') + (end ? '&end=' + end : '');
     el.innerHTML =
       '<button class="video-thumb" aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)">' +
       '<span class="play"></span></button>';
     el.querySelector('button').addEventListener('click', function () {
       el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
-        '?autoplay=1&rel=0" title="Project video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        '?autoplay=1&rel=0' + t + '" title="Project video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     });
   }
   document.querySelectorAll('.video[data-youtube]').forEach(function (el) {
     var id = el.getAttribute('data-youtube');
-    if (id && id !== 'VIDEO_ID') showVideo(el, id); // otherwise keep the "coming soon" placeholder
+    if (id && id !== 'VIDEO_ID') showVideo(el, id, el.getAttribute('data-start'), el.getAttribute('data-end')); // otherwise keep the "coming soon" placeholder
   });
   // Video pickers: buttons that swap which video a card shows.
   document.querySelectorAll('.video-picker').forEach(function (picker) {
@@ -376,7 +385,7 @@
       btn.addEventListener('click', function () {
         picker.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        showVideo(el, btn.getAttribute('data-id'));
+        showVideo(el, btn.getAttribute('data-id'), btn.getAttribute('data-start'), btn.getAttribute('data-end'));
       });
     });
   });
