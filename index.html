@@ -115,7 +115,7 @@
         </article>
         <article class="mini">
           <div class="card-body">
-            <p class="kicker">MPC · used in production</p>
+            <p class="kicker">MPC · tested in production</p>
             <h3>Online facial model adaptation and retargeting</h3>
             <p>Implemented <em>Online Modeling for Realtime Facial Animation</em> (Bouaziz et al.), extracting animation curves from animated meshes and iteratively optimising the blendshapes, to retarget actors' performances to different characters, including an alien creature and a younger version of an actress.</p>
           </div>
@@ -238,6 +238,30 @@
         For the video, replace VIDEO_ID with the part after "v=" in the YouTube URL
         (e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  dQw4w9WgXcQ).
       -->
+
+      <article class="card">
+        <div class="media">
+          <div class="video" style="aspect-ratio: 2 / 1;">
+            <video src="assets/sdf_nutbolt_compare.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <p class="video-credit">Nut and bolt in Newton with its two built-in SDF contact methods and ours. Benchmark from the repo: 20 parallel worlds, same solver settings.</p>
+        </div>
+        <div class="card-body">
+          <p class="kicker">Personal project · 2026 · in progress</p>
+          <h3>GPU collision detection between signed distance fields</h3>
+          <p class="tags"><span>NVIDIA Warp</span><span>Newton</span><span>MuJoCo solver</span><span>CUDA</span><span>Contact-rich manipulation</span></p>
+          <p>
+            Finds contacts and near-contacts between signed distance fields by tracking the surface where both distances are
+            equal, searched coarse to fine on the GPU with no host transfers in the frame loop. Integrated into Newton and
+            tested on its manipulation scenes: nut and bolt, Franka brick stacking, Panda pick-and-place and RJ45 plug insertion.
+          </p>
+          <p>
+            On nut and bolt with 20 parallel worlds and the same solver settings, it is faster than Newton's mesh-SDF collision
+            and the parts sink 2 to 3x less. Newton's hydroelastic contacts are still faster, but sink 5 to 14x deeper.
+          </p>
+          <p class="links"><a href="https://github.com/arassch/sdf-equidistance-collision">Code and benchmarks on GitHub →</a></p>
+        </div>
+      </article>
 
       <article class="card">
         <div class="video" data-youtube="2pxBdDQUawo">
